@@ -1,0 +1,36 @@
+Mind Guide
+A small web app with two tools: music suggestions based on how you feel, and a starter roadmap for a career direction. It is built with plain HTML, CSS and JavaScript, with no frameworks, build step or backend.
+Features
+Mood music
+Choose from Happy, Calm, Low, Anxious or Angry.
+Get a short tip, a matching background tint and a link to open music on Spotify.
+Career direction
+Pick what you enjoy most and get a suggested role with three steps to start.
+Get a resume headline, with your name if you enter it.
+Interest	Suggested role
+Working with data	Business Analyst
+Helping people	Customer Success Manager
+Fixing tech problems	Technical Support Engineer
+Building things with code	Web Developer
+Settings
+Replace the default Spotify search for any mood with your own `https://open.spotify.com/` link.
+Getting started
+```bash
+git clone https://github.com/simaunshaikh/MindGuideApp.git
+cd MindGuideApp
+```
+Open `index.html` in your browser. No installation is needed.
+Project structure
+```
+MindGuideApp/
+├── index.html   # Page layout and the three tabs
+├── style.css    # Styling
+└── script.js    # Moods, careers and app logic
+```
+Customizing
+Moods: edit the `moods` object in `script.js` (label, colors, tip and Spotify search term).
+Careers: edit the `careers` object in `script.js` (interest, role, skills and steps).
+Privacy
+The app has no server or analytics. Your saved Spotify links stay in your browser's `localStorage`. Your name is only used to build the headline on the page and is not saved. Opening a music link takes you to Spotify.
+Disclaimer
+Mind Guide is not medical care. If you are struggling, talk to someone you trust, or call Tele-MANAS on 14416 (India).
