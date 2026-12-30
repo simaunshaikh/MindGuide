@@ -1,29 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Therapy & Music App</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mind Guide</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Therapy & Music App</h1>
-    <p>Select your mood:</p>
+  <header>
+    <h1>Mind Guide</h1>
+    <button id="theme">Dark mode</button>
+  </header>
+  <nav>
+    <button data-tab="music" aria-pressed="true">Music</button>
+    <button data-tab="breathe" aria-pressed="false">Breathe</button>
+    <button data-tab="diary" aria-pressed="false">Diary</button>
+    <button data-tab="career" aria-pressed="false">Career</button>
+  </nav>
+  <main>
+    <section id="music">
+      <div id="record" aria-hidden="true"></div>
+      <h2 id="message" aria-live="polite">How are you feeling?</h2>
+      <div id="moods"></div>
+      <button id="surprise">Surprise me</button>
+      <div id="player"></div>
+      <form id="custom" hidden>
+        <label for="link">Use your own playlist for this mood</label>
+        <input id="link" type="url" placeholder="https://open.spotify.com/playlist/..." required>
+        <button>Save playlist</button>
+        <p id="linkStatus" role="status"></p>
+      </form>
+    </section>
 
-    <div class="buttons">
-      <button class="happy" onclick="showTherapy('Happy', 'https://open.spotify.com/embed/playlist/37i9dQZF1DXdPec7aLTmlC')">Happy</button>
-      <button class="sad" onclick="showTherapy('Sad', 'https://open.spotify.com/embed/playlist/37i9dQZF1DWVrtsSlLKzro')">Sad</button>
-      <button class="stressed" onclick="showTherapy('Stressed', 'https://open.spotify.com/embed/playlist/37i9dQZF1DWXe9gFZP0gtP')">Stressed</button>
-      <button class="angry" onclick="showTherapy('Angry', 'https://open.spotify.com/embed/playlist/37i9dQZF1DX1g0iEXLFycr')">Angry</button>
-      <button class="relax" onclick="showTherapy('Relax', 'https://open.spotify.com/embed/playlist/37i9dQZF1DX3Ogo9pFvBkY')">Relax</button>
-      <button class="energetic" onclick="showTherapy('Energetic', 'https://open.spotify.com/embed/playlist/37i9dQZF1DX8FwnYE6PRvL')">Energetic</button>
-    </div>
+    <section id="breathe" hidden>
+      <h2 id="phase" aria-live="polite">Take one quiet minute</h2>
+      <div id="circle"></div>
+      <button id="breathBtn">Start breathing</button>
+    </section>
 
-    <div class="msg" id="message"></div>
-    <div class="player" id="music"></div>
-  </div>
+    <section id="diary" hidden>
+      <h2>Mood diary</h2>
+      <form id="entry">
+        <label for="note">What is on your mind?</label>
+        <textarea id="note" rows="3" maxlength="300"></textarea>
+        <button>Save entry</button>
+        <p id="entryStatus" role="status"></p>
+      </form>
+      <ul id="history"></ul>
+      <button id="clear">Delete all entries</button>
+    </section>
 
+    <section id="career" hidden>
+      <h2>Find a career direction</h2>
+      <label for="interest">What do you enjoy most?</label>
+      <select id="interest"><option value="">Choose one</option></select>
+      <div id="roadmap" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>Mind Guide is not therapy or medical care. If you are struggling, talk to someone you trust, or call Tele-MANAS on <a href="tel:14416">14416</a> (India).</footer>
   <script src="script.js"></script>
 </body>
 </html>
